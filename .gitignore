@@ -1,0 +1,16 @@
+.target/
+/.bundle/
+/config/
+/**/target/
+/**/.classpath
+/**/.project
+/.settings/
+/.hardhat/
+/node_modules/
+/mvnw
+/gradlew
+.DS_Store
+.env
+*.env
+*.log
+*.repositories

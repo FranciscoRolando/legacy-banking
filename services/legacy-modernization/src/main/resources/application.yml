@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: legacy-modernization
+  profiles:
+    active: local
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  datasource:
+    url: jdbc:postgresql://localhost:5432/legacy_banking
+    username: legacy_user
+    password: legacy_password
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 60000
+      maximum-lifetime: 1800000
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:flyway/db/migration
+    schemas: public
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+info:
+  app:
+    name: Legacy Banking Modernization Lab
+    description: Laboratorio de modernización de aplicaciones legacy a Spring Boot
+    version: 1.0.0
+
+logging:
+  level:
+    root: INFO
+    com.bank.modernization: DEBUG
+    org.hibernate.SQL: WARN
+    org.flywaydb: INFO
